@@ -42,6 +42,27 @@ directive of the Content Security Policy.
 
 ---
 
+## Downsides of the CSP Bypass Approach
+
+1. **Broad header stripping** — removes CSP entirely from the response, not just `frame-ancestors`. This disables other CSP protections (XSS mitigations, etc.) for that page while loaded in the extension.
+
+2. **Rule persists globally** — the dynamic rule applies to all requests to that domain from the entire browser, not just the extension popup. Any tab loading that domain will also have its CSP stripped while the extension is installed and active.
+
+3. **Host permission prompt** — users will see a warning during install that the extension can "read and change your data" on the target domain, which may feel alarming.
+
+4. **Service worker lifecycle** — MV3 service workers are terminated when idle. If `onInstalled`/`onStartup` don't fire (e.g. after a crash), the rule may not be registered until the next browser restart.
+
+---
+
+## UX Considerations
+
+- **Popup size** — Chrome caps extension popups at 900×600px. The iframe fills this space but users cannot resize it.
+- **No address bar** — users have no URL visibility or navigation controls beyond what the site itself provides.
+- **Login state** — the iframe uses the user's existing browser session. If they aren't logged into the target site, they'll see a login page inside the iframe.
+- **Link navigation** — links that open `_blank` or trigger a top-level navigation will break out of the iframe and open in a new tab.
+
+---
+
 ## Loading in Chrome
 
 1. Go to `chrome://extensions`
