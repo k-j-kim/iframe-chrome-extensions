@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "iframe CSP Bypass",
+  "version": "1.0.0",
+  "description": "Removes CSP frame-ancestors header to allow embedding sites in iframes within the extension.",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://orgfarm-ce52668809.test2.my.pc-rnd.site.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "iframe Embed"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
